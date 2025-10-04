@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: Spring AI RAG Integration
+
+  datasource:
+    url: jdbc:postgresql://localhost:64567/spring-ai-rag-db
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      embedding:
+        enabled: false8
+      chat:
+        model: gpt-4o-mini
+
+    embedding:
+      ollama:
+        enabled: true
+        model: mxbai-embed-large
+
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1024
+
+google:
+  credentials:
+    file: ${GOOGLE_CREDENTIALS_FILE:credentials.json}
+  drive:
+    file:
+      id: ${GOOGLE_DRIVE_FILE_ID:YOUR_FILE_ID}
+
